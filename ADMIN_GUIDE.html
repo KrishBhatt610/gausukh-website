@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gau Sukh — Admin Guide</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: 'Segoe UI', sans-serif; background:#fdf8f2; color:#2c2218; line-height:1.7; }
+  header { background:#e07b2a; color:#fff; padding:28px 40px; }
+  header h1 { font-size:26px; margin-bottom:4px; }
+  header p { font-size:14px; opacity:0.85; }
+  .container { max-width:860px; margin:0 auto; padding:40px 24px 80px; }
+
+  .alert { background:#fff3cd; border-left:4px solid #e07b2a; border-radius:6px; padding:16px 20px; margin-bottom:32px; font-size:15px; }
+  .alert strong { color:#e07b2a; }
+
+  h2 { font-size:22px; color:#e07b2a; margin: 40px 0 16px; display:flex; align-items:center; gap:10px; }
+  h2 .num { width:34px; height:34px; background:#e07b2a; color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:700; flex-shrink:0; }
+
+  .step-box { background:#fff; border-radius:14px; border:1.5px solid rgba(224,123,42,0.2); padding:24px 28px; margin-bottom:24px; box-shadow:0 2px 10px rgba(44,34,24,0.05); }
+  .step-box p { margin-bottom:12px; font-size:15px; color:#444; }
+  .step-box p:last-child { margin-bottom:0; }
+
+  code, .cmd { background:#1e1e1e; color:#4ec9b0; padding:10px 18px; border-radius:8px; display:block; font-family:'Courier New', monospace; font-size:15px; margin:10px 0; letter-spacing:0.3px; }
+  .cmd-inline { background:#f0e8da; color:#c96a1e; padding:2px 8px; border-radius:4px; font-family:'Courier New', monospace; font-size:14px; }
+  .url { background:#e8f4e8; color:#27500a; padding:10px 18px; border-radius:8px; display:block; font-family:'Courier New', monospace; font-size:15px; margin:10px 0; font-weight:600; }
+
+  .tip { background:#eaf3de; border-left:4px solid #3b6d11; border-radius:6px; padding:14px 18px; margin-top:14px; font-size:14px; color:#27500a; }
+  .warn { background:#fff3f0; border-left:4px solid #e07b2a; border-radius:6px; padding:14px 18px; margin-top:14px; font-size:14px; color:#c96a1e; }
+
+  .screenshot-box { background:#f5f0e8; border:2px dashed #e07b2a; border-radius:10px; padding:20px; text-align:center; color:#6b4c2a; font-size:14px; margin:14px 0; }
+
+  table { width:100%; border-collapse:collapse; margin-top:14px; font-size:14px; }
+  th { background:#e07b2a; color:#fff; padding:10px 14px; text-align:left; }
+  td { padding:10px 14px; border-bottom:1px solid rgba(224,123,42,0.15); }
+  tr:nth-child(even) td { background:#fff8f0; }
+
+  .flow { display:flex; gap:0; margin:16px 0; flex-wrap:wrap; }
+  .flow-step { background:#e07b2a; color:#fff; padding:10px 16px; font-size:13px; font-weight:600; border-radius:6px; margin:4px; flex:1; min-width:120px; text-align:center; }
+  .flow-arrow { display:flex; align-items:center; color:#e07b2a; font-size:20px; padding:0 2px; }
+
+  .section-divider { border:none; border-top:2px solid rgba(224,123,42,0.15); margin:40px 0; }
+  footer { text-align:center; color:#aaa; font-size:13px; padding:20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌿 Gau Sukh — Complete Admin Guide</h1>
+  <p>How to run the backend, view donors, see Gau Shala registrations, and understand the full payment flow</p>
+</header>
+
+<div class="container">
+
+  <div class="alert">
+    <strong>⚠️ Most Important:</strong> The website must be opened through <strong>node server.js</strong> — NOT by double-clicking the HTML file. If you open the HTML file directly, data cannot be saved to the backend.
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2><span class="num">1</span> What You Need on Your Computer</h2>
+
+  <div class="step-box">
+    <p>You only need <strong>one thing installed</strong> — Node.js. That's it. No other software.</p>
+    <p><strong>To check if you already have it:</strong> Open Command Prompt (Windows) or Terminal (Mac/Linux) and type:</p>
+    <code>node --version</code>
+    <p>If you see something like <strong>v18.x.x</strong> or higher — you're ready. If you get an error, download Node.js from:</p>
+    <div class="url">https://nodejs.org  →  Download LTS version</div>
+    <div class="tip">✅ Node.js is free and takes 2 minutes to install. After installing, restart your Command Prompt.</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2><span class="num">2</span> How to Start the Backend Server</h2>
+
+  <div class="step-box">
+    <p><strong>Step 1 —</strong> Extract the ZIP file you downloaded (<span class="cmd-inline">gausukh-complete.zip</span>). You'll get a folder called <span class="cmd-inline">gausukh-backend</span>.</p>
+
+    <p><strong>Step 2 —</strong> Open Command Prompt or Terminal. Navigate into the folder:</p>
+    <code>cd path\to\gausukh-backend</code>
+    <p style="font-size:13px; color:#888;">Example on Windows: <span class="cmd-inline">cd C:\Users\YourName\Downloads\gausukh-backend</span></p>
+    <p style="font-size:13px; color:#888;">Example on Mac: <span class="cmd-inline">cd /Users/YourName/Downloads/gausukh-backend</span></p>
+
+    <p><strong>Step 3 —</strong> Start the server:</p>
+    <code>node server.js</code>
+
+    <p><strong>Step 4 —</strong> You will see this message — that means it's running:</p>
+    <code style="color:#6ec96e;">🌿 ====================================
+   Gau Sukh Backend Server Running
+🌿 ====================================
+   Website:  http://localhost:3000
+   Admin:    http://localhost:3000/admin
+🌿 ====================================</code>
+
+    <div class="warn">⚠️ Keep this Command Prompt/Terminal window open at all times. If you close it, the server stops.</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2><span class="num">3</span> How to Open the Website</h2>
+
+  <div class="step-box">
+    <p>After the server is running, open your browser and go to:</p>
+    <div class="url">http://localhost:3000</div>
+    <p>This opens the full Gau Sukh website. The website is now connected to the backend — all donations and registrations will be saved automatically.</p>
+    <div class="tip">✅ Anyone on your <strong>same WiFi network</strong> can also access it using your computer's local IP address, e.g. <span class="cmd-inline">http://192.168.1.5:3000</span></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2><span class="num">4</span> How to View Donors and Gau Shala Registrations</h2>
+
+  <div class="step-box">
+    <p>Open your browser and go to the <strong>Admin Panel</strong>:</p>
+    <div class="url">http://localhost:3000/admin</div>
+
+    <p>You will see:</p>
+    <table>
+      <tr><th>Section</th><th>What it shows</th></tr>
+      <tr><td>📊 Stats bar</td><td>Total donors, total money collected, total Gau Shala applications, last donation date</td></tr>
+      <tr><td>💛 Donor Records</td><td>Every donor's Name, Phone, Email, Amount, Date</td></tr>
+      <tr><td>🐄 Gau Shala Applications</td><td>Every registration: Shala name, Location, Contact person, Phone, Number of cows, Date</td></tr>
+    </table>
+
+    <p style="margin-top:16px;"><strong>To refresh the data</strong> — click the <span class="cmd-inline">↻ Refresh data</span> link at the bottom, or simply press F5.</p>
+    <p><strong>To export as Excel/CSV</strong> — click the <span class="cmd-inline">⬇ Export CSV</span> button at the top right of each section. Open the downloaded file in Excel.</p>
+
+    <div class="tip">✅ The admin panel auto-shows the latest data every time you open or refresh it.</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2><span class="num">5</span> Why Your Registration Was Not Visible — Root Cause</h2>
+
+  <div class="step-box">
+    <p>This is the most common problem. Here is exactly why it happens:</p>
+    <table>
+      <tr><th>What you did</th><th>Result</th></tr>
+      <tr><td>Opened <span class="cmd-inline">index.html</span> by double-clicking it in Windows Explorer / Finder</td><td>❌ Data NOT saved — browser can't reach backend</td></tr>
+      <tr><td>Opened <span class="cmd-inline">http://localhost:3000</span> in browser AFTER running <span class="cmd-inline">node server.js</span></td><td>✅ Data IS saved to backend correctly</td></tr>
+    </table>
+    <p style="margin-top:14px;">When you double-click the HTML file, it opens as <span class="cmd-inline">file:///C:/...</span> in the browser. The fetch() calls to <span class="cmd-inline">/api/donors</span> fail silently because there's no server running — and the data is lost.</p>
+    <div class="warn">⚠️ Always use <strong>http://localhost:3000</strong> — never open the HTML file directly.</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2><span class="num">6</span> Complete Donation Flow — Step by Step</h2>
+
+  <div class="step-box">
+    <div class="flow">
+      <div class="flow-step">1. Donor fills form</div>
+      <div class="flow-step">2. Clicks "Proceed to UPI"</div>
+      <div class="flow-step">3. Pays via QR / UPI app</div>
+      <div class="flow-step">4. Clicks "I Have Paid"</div>
+      <div class="flow-step">5. Name → Donor Wall</div>
+      <div class="flow-step">6. Details → Backend</div>
+      <div class="flow-step">7. You see it in /admin</div>
+    </div>
+
+    <p><strong>What gets saved for each donor:</strong></p>
+    <table>
+      <tr><th>Field</th><th>Example</th></tr>
+      <tr><td>Name</td><td>Ramesh Patel</td></tr>
+      <tr><td>Phone</td><td>9876543210</td></tr>
+      <tr><td>Email</td><td>ramesh@gmail.com</td></tr>
+      <tr><td>Amount</td><td>₹6,000</td></tr>
+      <tr><td>Date</td><td>22/05/2026</td></tr>
+    </table>
+
+    <div class="tip">✅ The donor's name appears on the Donor Wall <strong>instantly</strong> when they click "I Have Paid". It also reloads from the backend 1 second later to stay in sync.</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2><span class="num">7</span> Where Is the Data Stored on Your Computer?</h2>
+
+  <div class="step-box">
+    <p>All data is saved as simple text files inside the <span class="cmd-inline">data/</span> folder:</p>
+    <table>
+      <tr><th>File</th><th>Contains</th></tr>
+      <tr><td><span class="cmd-inline">data/donors.json</span></td><td>All donor records</td></tr>
+      <tr><td><span class="cmd-inline">data/registrations.json</span></td><td>All Gau Shala applications</td></tr>
+    </table>
+    <p style="margin-top:14px;">You can open these files in any text editor (Notepad, VS Code) to read them directly. They look like this:</p>
+    <code>[
+  {
+    "name": "Ramesh Patel",
+    "phone": "9876543210",
+    "email": "ramesh@gmail.com",
+    "amount": 6000,
+    "date": "22/05/2026"
+  }
+]</code>
+    <div class="tip">✅ Back up the <span class="cmd-inline">data/</span> folder regularly by copying it to Google Drive or a USB drive.</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2><span class="num">8</span> How to Make It Work 24/7 Online (For Real Donors)</h2>
+
+  <div class="step-box">
+    <p>Right now the server only works when your laptop/PC is on. To make it always available online for real donors, deploy it free on <strong>Railway.app</strong>:</p>
+
+    <p><strong>Step 1 —</strong> Create a free account at:</p>
+    <div class="url">https://railway.app</div>
+
+    <p><strong>Step 2 —</strong> Click <strong>New Project → Deploy from GitHub</strong> (or drag-upload your folder)</p>
+
+    <p><strong>Step 3 —</strong> Set the start command to:</p>
+    <code>node server.js</code>
+
+    <p><strong>Step 4 —</strong> Railway gives you a public URL like:</p>
+    <div class="url">https://gausukh-production.up.railway.app</div>
+
+    <p><strong>Step 5 —</strong> In <span class="cmd-inline">public/index.html</span>, find this line and update it:</p>
+    <code>const BACKEND_URL = 'https://gausukh-production.up.railway.app';</code>
+
+    <div class="tip">✅ After this, donors anywhere in India can visit your website and their details will be saved 24/7 even when your laptop is off.</div>
+  </div>
+
+</div>
+
+<footer>🌿 Gau Sukh — Cow Welfare Initiative, Gujarat &nbsp;|&nbsp; Give relief. Earn blessings. One brush at a time.</footer>
+</body>
+</html>

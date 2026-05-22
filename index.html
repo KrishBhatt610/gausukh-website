@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Gau Sukh — Give relief. Earn blessings. One brush at a time.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #E07B2A;
+    --saffron-light: #F5A855;
+    --saffron-pale: #FBF6EE;
+    --green: #3B6D11;
+    --green-dark: #27500A;
+    --green-light: #EAF3DE;
+    --cream: #FBF6EE;
+    --brown: #2C2218;
+    --brown-light: #6B4C2A;
+    --gold: #BA7517;
+    --gold-light: #FAC775;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Hind', sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4, .yatra {
+    font-family: 'Yatra One', serif;
+    font-weight: 400;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--cream);
+    border-bottom: 2px solid var(--saffron);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    box-shadow: 0 2px 8px rgba(44,34,24,0.08);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-logo .logo-mark {
+    width: 38px;
+    height: 38px;
+    background: var(--saffron);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-family: 'Yatra One', serif;
+    font-size: 16px;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+  }
+
+  .nav-logo .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .nav-logo .logo-text .name {
+    font-family: 'Yatra One', serif;
+    font-size: 20px;
+    color: var(--saffron);
+    letter-spacing: 0.5px;
+  }
+
+  .nav-logo .logo-text .tagline-tiny {
+    font-size: 10px;
+    color: var(--brown-light);
+    letter-spacing: 0.3px;
+    font-family: 'Hind', sans-serif;
+    font-weight: 500;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--brown);
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--saffron); }
+
+  .nav-cta {
+    background: var(--saffron);
+    color: var(--white) !important;
+    padding: 9px 22px;
+    border-radius: 6px;
+    font-weight: 600 !important;
+    font-size: 15px !important;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .nav-cta:hover {
+    background: var(--saffron-light) !important;
+    transform: translateY(-1px);
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--brown);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* HERO */
+  #hero {
+    background: var(--cream);
+    background-image: radial-gradient(ellipse at 70% 50%, rgba(224,123,42,0.08) 0%, transparent 70%);
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    padding: 60px 5%;
+    gap: 60px;
+  }
+
+  .hero-text { flex: 1; max-width: 560px; }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .hero-text h1 {
+    font-size: clamp(32px, 6vw, 58px);
+    line-height: 1.15;
+    color: var(--brown);
+    margin-bottom: 18px;
+  }
+
+  .hero-text h1 span { color: var(--saffron); }
+
+  .hero-tagline-quote {
+    font-family: 'Yatra One', serif;
+    font-size: clamp(16px, 2.5vw, 20px);
+    color: var(--saffron);
+    margin-bottom: 16px;
+    font-style: normal;
+    border-left: 3px solid var(--saffron);
+    padding-left: 14px;
+  }
+
+  .hero-text p {
+    font-size: 17px;
+    color: var(--brown-light);
+    margin-bottom: 36px;
+    max-width: 480px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--saffron);
+    color: var(--white);
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    font-family: 'Hind', sans-serif;
+    cursor: pointer;
+    border: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background: #c96a1e;
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--green-dark);
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid var(--green);
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover {
+    background: var(--green-light);
+    transform: translateY(-2px);
+  }
+
+  .hero-visual {
+    flex: 1;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .hero-image-placeholder {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, #f5e8d0 0%, #f0d5a0 100%);
+    border-radius: 16px;
+    border: 3px solid var(--saffron);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--brown-light);
+    font-size: 15px;
+    font-style: italic;
+  }
+
+  .hero-image-placeholder .cow-big { font-size: 72px; }
+
+  /* IMPACT BAR */
+  #impact {
+    background: var(--saffron);
+    padding: 28px 5%;
+  }
+
+  .impact-grid {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+
+  .impact-item {
+    flex: 1;
+    min-width: 140px;
+    text-align: center;
+    padding: 10px 20px;
+    border-right: 1px solid rgba(255,255,255,0.3);
+  }
+
+  .impact-item:last-child { border-right: none; }
+
+  .impact-num {
+    font-family: 'Yatra One', serif;
+    font-size: 38px;
+    color: var(--white);
+    line-height: 1.1;
+    display: block;
+  }
+
+  .impact-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    font-weight: 500;
+  }
+
+  /* HOW IT WORKS */
+  #how-it-works {
+    padding: 80px 5%;
+    background: var(--white);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .section-header h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    color: var(--brown);
+    margin-bottom: 12px;
+  }
+
+  .section-header p {
+    font-size: 17px;
+    color: var(--brown-light);
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 28px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .step-card {
+    background: var(--cream);
+    border: 1.5px solid rgba(224,123,42,0.2);
+    border-radius: 14px;
+    padding: 32px 24px;
+    text-align: center;
+    position: relative;
+  }
+
+  .step-num {
+    width: 48px;
+    height: 48px;
+    background: var(--saffron);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Yatra One', serif;
+    font-size: 22px;
+    color: var(--white);
+    margin: 0 auto 18px;
+  }
+
+  .step-icon { font-size: 36px; margin-bottom: 14px; display: block; }
+
+  .step-card h3 {
+    font-size: 16px;
+    font-family: 'Hind', sans-serif;
+    font-weight: 600;
+    color: var(--brown);
+    margin-bottom: 8px;
+  }
+
+  .step-card p {
+    font-size: 14px;
+    color: var(--brown-light);
+    line-height: 1.6;
+  }
+
+  /* GAU SHALAS */
+  #gau-shalas {
+    padding: 80px 5%;
+    background: var(--cream);
+  }
+
+  .shallas-table-wrap {
+    max-width: 800px;
+    margin: 0 auto;
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 2px solid var(--saffron);
+    box-shadow: 0 4px 16px rgba(44,34,24,0.08);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+  }
+
+  table thead tr {
+    background: var(--saffron);
+  }
+
+  table thead th {
+    padding: 14px 20px;
+    text-align: left;
+    color: var(--white);
+    font-family: 'Yatra One', serif;
+    font-size: 16px;
+    font-weight: 400;
+  }
+
+  table tbody tr {
+    border-bottom: 1px solid rgba(224,123,42,0.12);
+    transition: background 0.15s;
+  }
+
+  table tbody tr:hover { background: var(--saffron-pale); }
+
+  table tbody tr.featured {
+    background: #FFF8F0;
+    font-weight: 600;
+  }
+
+  table tbody td {
+    padding: 14px 20px;
+    font-size: 15px;
+    color: var(--brown);
+  }
+
+  .brushes-badge {
+    display: inline-block;
+    background: var(--saffron);
+    color: var(--white);
+    padding: 3px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .brushes-badge.small {
+    background: var(--green-light);
+    color: var(--green-dark);
+  }
+
+  .largest-badge {
+    display: inline-block;
+    background: var(--gold-light);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    vertical-align: middle;
+  }
+
+  .shallas-note {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 14px;
+    color: var(--brown-light);
+    font-style: italic;
+  }
+
+  /* FEATURED DONOR */
+  #featured-donor {
+    padding: 80px 5%;
+    background: var(--brown);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #featured-donor::before {
+    content: '🐄';
+    position: absolute;
+    font-size: 240px;
+    opacity: 0.04;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .donor-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .donor-photo {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 4px solid var(--gold-light);
+    flex-shrink: 0;
+    background: var(--brown-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 72px;
+    overflow: hidden;
+  }
+
+  .donor-content { flex: 1; }
+
+  .donor-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .donor-content h2 {
+    font-size: clamp(26px, 3.5vw, 38px);
+    color: var(--white);
+    margin-bottom: 18px;
+  }
+
+  .donor-content p {
+    font-size: 17px;
+    color: rgba(255,255,255,0.78);
+    margin-bottom: 24px;
+    line-height: 1.75;
+  }
+
+  .donor-acknowledgement-quote {
+    background: rgba(255,255,255,0.06);
+    border-left: 3px solid var(--gold-light);
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--gold-light);
+    line-height: 1.6;
+  }
+
+  .donor-video-box {
+    margin-top: 24px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+  }
+
+  .play-btn {
+    width: 42px;
+    height: 42px;
+    background: var(--saffron);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  /* DONOR WALL */
+  #donor-wall {
+    padding: 80px 5%;
+    background: var(--saffron);
+  }
+
+  #donor-wall .section-header h2 { color: var(--white); }
+  #donor-wall .section-header p { color: rgba(255,255,255,0.82); }
+
+  .donor-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    max-width: 900px;
+    margin: 0 auto 32px;
+  }
+
+  .donor-chip {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: var(--white);
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+  }
+
+  .donor-chip.founding {
+    background: var(--white);
+    color: var(--saffron);
+    font-weight: 700;
+    font-size: 16px;
+    border: 2px solid var(--white);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    order: -1;
+  }
+
+  .donor-wall-cta {
+    text-align: center;
+    margin-top: 16px;
+  }
+
+  .donor-wall-cta p {
+    color: rgba(255,255,255,0.82);
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+
+  /* ACTION FORMS */
+  #action {
+    padding: 80px 5%;
+    background: var(--cream);
+  }
+
+  .forms-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  .form-card {
+    background: var(--white);
+    border-radius: 16px;
+    border: 2px solid rgba(224,123,42,0.2);
+    padding: 36px 32px;
+    box-shadow: 0 4px 20px rgba(44,34,24,0.06);
+  }
+
+  .form-card.green-card {
+    border-color: rgba(59,109,17,0.25);
+  }
+
+  .form-card-header {
+    margin-bottom: 28px;
+  }
+
+  .form-icon {
+    font-size: 36px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .form-card h3 {
+    font-family: 'Yatra One', serif;
+    font-size: 24px;
+    color: var(--brown);
+    margin-bottom: 6px;
+  }
+
+  .form-card .form-desc {
+    font-size: 14px;
+    color: var(--brown-light);
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brown-light);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid rgba(44,34,24,0.2);
+    border-radius: 8px;
+    font-family: 'Hind', sans-serif;
+    font-size: 16px;
+    color: var(--brown);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--saffron);
+  }
+
+  .amount-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .amount-chip {
+    padding: 10px 16px;
+    border: 1.5px solid rgba(224,123,42,0.35);
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    background: transparent;
+    color: var(--brown);
+    font-family: 'Hind', sans-serif;
+    transition: all 0.2s;
+    min-height: 44px;
+  }
+
+  .amount-chip.active,
+  .amount-chip:hover {
+    background: var(--saffron);
+    color: var(--white);
+    border-color: var(--saffron);
+  }
+
+  .btn-donate {
+    width: 100%;
+    background: var(--saffron);
+    color: var(--white);
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 600;
+    font-family: 'Yatra One', serif;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 8px;
+    letter-spacing: 0.3px;
+    min-height: 52px;
+  }
+
+  .btn-donate:hover {
+    background: #c96a1e;
+    transform: translateY(-2px);
+  }
+
+  .btn-register {
+    width: 100%;
+    background: var(--green);
+    color: var(--white);
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 600;
+    font-family: 'Yatra One', serif;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 8px;
+    letter-spacing: 0.3px;
+    min-height: 52px;
+  }
+
+  .btn-register:hover {
+    background: var(--green-dark);
+    transform: translateY(-2px);
+  }
+
+  /* UPI OVERLAY */
+  .upi-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(44,34,24,0.85);
+    z-index: 500;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .upi-overlay.active { display: flex; }
+
+  .upi-box {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 36px 28px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+
+  .upi-box h3 {
+    font-size: 22px;
+    color: var(--brown);
+    margin-bottom: 6px;
+  }
+
+  .upi-box .upi-amount-display {
+    font-family: 'Yatra One', serif;
+    font-size: 32px;
+    color: var(--saffron);
+    margin: 12px 0;
+  }
+
+  .upi-qr-placeholder {
+    width: 180px;
+    height: 180px;
+    background: var(--cream);
+    border: 2px dashed var(--saffron);
+    border-radius: 12px;
+    margin: 16px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--brown-light);
+  }
+
+  .upi-qr-placeholder .qr-icon { font-size: 42px; }
+  .upi-qr-real { display:flex; align-items:center; justify-content:center; margin:16px auto; border:2px solid var(--saffron); border-radius:8px; overflow:hidden; width:244px; height:244px; background:#fff; padding:2px; }
+
+  .upi-id-box {
+    background: var(--cream);
+    border: 1.5px solid var(--saffron);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0 20px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--brown);
+    letter-spacing: 0.5px;
+  }
+
+  .upi-apps {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .upi-app-btn {
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1.5px solid rgba(224,123,42,0.4);
+    background: var(--cream);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--brown);
+    font-family: 'Hind', sans-serif;
+    transition: all 0.2s;
+    min-height: 44px;
+  }
+
+  .upi-app-btn:hover {
+    background: var(--saffron);
+    color: var(--white);
+    border-color: var(--saffron);
+  }
+
+  .btn-paid-confirm {
+    width: 100%;
+    background: var(--green);
+    color: var(--white);
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Hind', sans-serif;
+    border: none;
+    cursor: pointer;
+    margin-bottom: 10px;
+    min-height: 50px;
+  }
+
+  .btn-close-upi {
+    background: none;
+    border: none;
+    color: var(--brown-light);
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'Hind', sans-serif;
+    text-decoration: underline;
+  }
+
+  .upi-close-x {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: var(--brown-light);
+    line-height: 1;
+  }
+
+  /* SUCCESS TOAST */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--green);
+    color: var(--white);
+    padding: 16px 28px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Hind', sans-serif;
+    z-index: 600;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    transition: transform 0.4s ease;
+    text-align: center;
+    max-width: 90vw;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* FOOTER */
+  footer {
+    background: var(--brown);
+    color: rgba(255,255,255,0.75);
+    padding: 52px 5% 32px;
+  }
+
+  .footer-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 48px;
+    margin-bottom: 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .footer-brand h3 {
+    font-size: 22px;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .footer-brand p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 18px;
+  }
+
+  .footer-col h4 {
+    font-size: 13px;
+    color: var(--gold-light);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 14px;
+    font-family: 'Hind', sans-serif;
+  }
+
+  .footer-contact-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    align-items: flex-start;
+  }
+
+  .footer-contact-item span:first-child {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* SECTION DIVIDER */
+  .divider {
+    text-align: center;
+    padding: 8px 0;
+    color: var(--saffron);
+    font-size: 28px;
+  }
+
+  /* MOBILE — FULL OPTIMISED */
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+
+    nav { height: 60px; padding: 0 4%; }
+    .nav-logo .logo-text .name { font-size: 18px; }
+    .nav-logo .logo-text .tagline-tiny { display: none; }
+
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      right: 0;
+      background: var(--cream);
+      padding: 20px 5%;
+      border-bottom: 2px solid var(--saffron);
+      gap: 16px;
+      z-index: 99;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { font-size: 17px; padding: 8px 0; }
+    .hamburger { display: flex; }
+
+    #hero {
+      flex-direction: column;
+      padding: 36px 4%;
+      min-height: auto;
+      gap: 32px;
+    }
+    .hero-text { max-width: 100%; }
+    .hero-text h1 { font-size: 36px; }
+    .hero-tagline-quote { font-size: 16px; }
+    .hero-text p { font-size: 16px; margin-bottom: 28px; }
+    .hero-buttons {
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hero-buttons a, .hero-buttons button {
+      width: 100%;
+      text-align: center;
+      padding: 16px;
+      font-size: 17px;
+    }
+    .hero-visual { max-width: 100%; }
+
+    .impact-item {
+      min-width: 50%;
+      border-right: none;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+    .impact-item:nth-child(even) { border-left: 1px solid rgba(255,255,255,0.2); }
+    .impact-num { font-size: 30px; }
+
+    #how-it-works, #gau-shalas, #featured-donor, #donor-wall, #action {
+      padding: 56px 4%;
+    }
+
+    .steps-grid { grid-template-columns: 1fr; }
+    .step-card { padding: 24px 20px; }
+
+    .donor-inner {
+      flex-direction: column;
+      text-align: center;
+      gap: 28px;
+    }
+    .donor-photo { width: 140px; height: 140px; font-size: 56px; }
+    .donor-acknowledgement-quote { text-align: left; }
+
+    .donor-chips { gap: 10px; }
+    .donor-chip { padding: 10px 18px; font-size: 14px; }
+
+    .forms-grid { grid-template-columns: 1fr; gap: 28px; }
+    .form-card { padding: 24px 20px; }
+
+    .footer-top { grid-template-columns: 1fr; gap: 28px; }
+    .footer-brand h3 { font-size: 20px; }
+
+    .upi-box { padding: 28px 20px; }
+    .upi-apps { gap: 8px; }
+    .upi-app-btn { flex: 1; min-width: 80px; font-size: 13px; }
+  }
+
+  /* SCROLL ANIMATION */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- UPI OVERLAY -->
+<div class="upi-overlay" id="upiOverlay">
+  <div class="upi-box">
+    <button class="upi-close-x" onclick="closeUPI()">✕</button>
+    <h3>🙏 Complete Your Donation</h3>
+    <p style="color:var(--brown-light); font-size:14px; margin-bottom:4px;">Donating</p>
+    <div class="upi-amount-display" id="upiAmountDisplay">₹6,000</div>
+    <p style="font-size:13px; color:var(--brown-light); margin-bottom:4px;">Scan QR or pay via UPI ID</p>
+    <div class="upi-qr-real">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAApAAAAKQAQAAAAAAznf9AAADM0lEQVR4nO3dy46jMBAAQLzK//8ye8g47rbNSF5NlDVTfSABkhK+tPymnMdPx58fF5FIJBKJRCKRSCQSiUQikUjkryQf9UtJl8+jHOdxdMd4tx7jf972lEgkEvl58tG+tpGf8nU8v661Y7sz/8+bnhKJRCI/Tz7iyTPn5Rx4pnvP++Wb/+xScCQSiVyMx9WNZwYsr7pka5c/r+ccGWOPgiORSORiXObLWG+svZX1LPdm9rFHwZFIJHIxUr48u++1t/J5dh7HZJxnrGXuUXAkEolcjJAvc40x1ibL6/N81TvL5D9ve0okEon8PFmu10OWUKOM57knc4w9Co5EIpGLEeZf9r2S59eMonL07fA+c+Yx8j0KjkQikYvxypcx98WWdwkjPTFjHim/mk+ERCJvT5bZDKFZX+XZ1Sf7nkz1SyQSeXNyMl89zh2KNcdzyKn1M8/G3KPgSCQSuRhpvKfVGONsyxp9b2UJ1+II0B4FRyKRyMUY9tuYZcvaU5lzZ7x+ql8ikci7k5P5RHnE5+yu5h7L2byiPQqORCKRixHy5ZgRZ3XMVv/Mo0DGe5BI5M3JyfzL2EPZRn1ib2Vum/erfPYoOBKJRC7GtD0ea4yz9T2z/YP1XyKRyJuTJc4Pii3yY6hRjvfyjkVvfEokEon8PDndn6hf4TjuI9zn1jc/JRKJRH6e7MZ7YowjO7PaZ14x+aanRCKRyM+Taf7l1Z5DrVUe2+FXmXaPgiORSORipPedtZ7KGuMs9TKMjNer5hMhkchbk13/5Tie08Z08s5tsQ1u/TgSifwFZLc/0exNE3E1T/8t//IZexQciUQiF+Nyf/U8Z332rrNx1/W3PSUSiUR+nhz223hGbXHnqO3zuJdw/b3+SyQSeXMyjffUaO8yq7sPzX6V98JUv0QikTcnJ/sF552CS3e3Px93DN6j4EgkErkYj+9uxtHwdmXcxc16SCQS+QvIy3wZdwSOxxz9uvLj2KXgSCQSuRjT9ePtPLfB2xqf/v26MfYoOBKJRC5GyJf9yp5+7LuN/cS1keNKyj0KjkQikYtxOf/y32OPgiORSCQSiUQikUgkEolEIpHI/578Cyeb9D+XWYP2AAAAAElFTkSuQmCC" alt="Scan to Pay — Gau Sukh UPI QR" style="width:240px;height:240px;object-fit:contain;display:block;" />
+    </div>
+    <div class="upi-id-box">UPI ID: 9978466048@yescred</div>
+    <p style="font-size:13px; color:var(--brown-light); margin-bottom:10px;">Or pay directly from your app:</p>
+    <div class="upi-apps">
+      <button class="upi-app-btn" onclick="openUPIApp('gpay')">GPay</button>
+      <button class="upi-app-btn" onclick="openUPIApp('phonepe')">PhonePe</button>
+      <button class="upi-app-btn" onclick="openUPIApp('paytm')">Paytm</button>
+      <button class="upi-app-btn" onclick="openUPIApp('bhim')">BHIM</button>
+    </div>
+    <button class="btn-paid-confirm" onclick="confirmPayment()">✅ I Have Completed the Payment</button>
+    <button class="btn-close-upi" onclick="closeUPI()">Cancel / Go Back</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-mark">ग</div>
+    <div class="logo-text">
+      <span class="name">Gau Sukh</span>
+      <span class="tagline-tiny">Cow Welfare Initiative</span>
+    </div>
+  </a>
+  <ul class="nav-links" id="navlinks">
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#gau-shalas">Gau Shalas</a></li>
+    <li><a href="#donor-wall">Donors</a></li>
+    <li><a href="#action" class="nav-cta">Donate a Brush</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text reveal">
+    <div class="hero-tag">🌿 Gau Seva — Cow Welfare Initiative</div>
+    <h1>Give relief.<br>Earn blessings.<br><span>One brush at a time.</span></h1>
+    <p>Give a Gau Shala cow permanent relief from itching. No electricity. No maintenance. One brush lasts years.</p>
+    <div class="hero-buttons">
+      <a href="#action" class="btn-primary">🙏 Donate Now</a>
+      <a href="#action" class="btn-secondary">Apply for a Brush</a>
+    </div>
+  </div>
+  <div class="hero-visual reveal">
+    <div class="hero-image-placeholder">
+      <span class="cow-big">🐄</span>
+      <span>Video / Photo of cows using the brush</span>
+      <span style="font-size:12px;">(to be provided)</span>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT BAR -->
+<section id="impact">
+  <div class="impact-grid">
+    <div class="impact-item">
+      <span class="impact-num">17</span>
+      <span class="impact-label">Brushes Installed</span>
+    </div>
+    <div class="impact-item">
+      <span class="impact-num">5</span>
+      <span class="impact-label">Gau Shalas Served</span>
+    </div>
+    <div class="impact-item">
+      <span class="impact-num">₹6,000</span>
+      <span class="impact-label">Per Brush</span>
+    </div>
+    <div class="impact-item">
+      <span class="impact-num">Gujarat</span>
+      <span class="impact-label">Serving All of Gujarat</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works">
+  <div class="section-header reveal">
+    <h2>How It Works</h2>
+    <p>Four simple steps — your donation creates lasting impact for cows across Gujarat.</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card reveal">
+      <div class="step-num">1</div>
+      <span class="step-icon">💛</span>
+      <h3>You Donate a Brush</h3>
+      <p>Your contribution funds the manufacture and installation of one complete brush at a Gau Shala.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">2</div>
+      <span class="step-icon">🔧</span>
+      <h3>We Build & Install</h3>
+      <p>We manufacture the durable brush and install it at a verified Gau Shala — fixed permanently to the ground.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">3</div>
+      <span class="step-icon">🌟</span>
+      <h3>Your Name Goes Up</h3>
+      <p>Your name is published on this website as a donor, honouring your contribution permanently.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">4</div>
+      <span class="step-icon">🐄</span>
+      <h3>Cow Gets Relief</h3>
+      <p>Cows can now walk up and rub their body anytime — permanent relief from itching. No electricity needed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GAU SHALAS -->
+<section id="gau-shalas">
+  <div class="section-header reveal">
+    <h2>Gau Shalas We Have Served</h2>
+    <p>We have installed brushes across 5 Gau Shalas in Gujarat. Each installation is a step towards better cow welfare.</p>
+  </div>
+  <div class="shallas-table-wrap reveal">
+    <table>
+      <thead>
+        <tr>
+          <th>Gau Shala</th>
+          <th>Location</th>
+          <th>Brushes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="featured">
+          <td>Swaminarayan Gurukul, SGVP Charody <span class="largest-badge">★ Largest</span></td>
+          <td>Ahmedabad</td>
+          <td><span class="brushes-badge">7</span></td>
+        </tr>
+        <tr>
+          <td>Swaminarayan Gurukul</td>
+          <td>Gandhinagar</td>
+          <td><span class="brushes-badge small">1+</span></td>
+        </tr>
+        <tr>
+          <td>Shree Surabhi Gaushala</td>
+          <td>Ahmedabad</td>
+          <td><span class="brushes-badge small">1+</span></td>
+        </tr>
+        <tr>
+          <td>ISKCON</td>
+          <td>Baroda (Vadodara)</td>
+          <td><span class="brushes-badge small">1+</span></td>
+        </tr>
+        <tr>
+          <td>Shakti Gir Gaushala</td>
+          <td>Gujarat</td>
+          <td><span class="brushes-badge small">1+</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="shallas-note">Videos and photos from each Gau Shala coming soon. Serving more locations across Gujarat every month.</p>
+</section>
+
+<!-- FEATURED DONOR -->
+<section id="featured-donor">
+  <div class="donor-inner">
+    <div class="donor-photo reveal">🙏</div>
+    <div class="donor-content reveal">
+      <span class="donor-label">⭐ Founding Donor</span>
+      <h2>Bipin Bhai Patel</h2>
+      <p>Bipin Bhai Patel generously funded the creation of our first brushes, making this mission possible. We are deeply grateful for his support and his unwavering belief in cow welfare.</p>
+      <div class="donor-acknowledgement-quote">
+        "May every cow that finds comfort in this brush bring a thousand blessings to the hands that made it possible. Bipin Bhai's seva will live in every gentle rub, every relieved soul."
+      </div>
+      <div class="donor-video-box">
+        <div class="play-btn">▶</div>
+        <div>
+          <strong style="color: rgba(255,255,255,0.9); display:block; font-size:15px;">Watch: Bipin Bhai Patel's Message</strong>
+          <span>Video to be provided — embed here once available</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DONOR WALL -->
+<section id="donor-wall">
+  <div class="section-header reveal">
+    <h2 style="color:var(--white);">Donor Wall of Honour</h2>
+    <p>Every donor who funds a brush gets their name listed here, permanently. One brush = one name on the wall.</p>
+  </div>
+  <div class="donor-chips reveal" id="donorChips">
+    <div class="donor-chip founding">⭐ Bipin Bhai Patel — Founding Donor</div>
+    <div class="donor-chip" style="background:rgba(255,255,255,0.06); border-style:dashed; font-style:italic; color:rgba(255,255,255,0.5);">Your name could be here — donate a brush today.</div>
+  </div>
+  <div class="donor-wall-cta reveal">
+    <p>Donate a brush and your name appears on this wall forever.</p>
+    <a href="#action" class="btn-primary" style="background:var(--white); color:var(--saffron); font-family:'Hind',sans-serif;">🙏 Donate a Brush — Add My Name</a>
+  </div>
+</section>
+
+<!-- ACTION FORMS -->
+<section id="action">
+  <div class="section-header reveal">
+    <h2>Take Action Today</h2>
+    <p>Donate a brush for a cow in need, or register your Gau Shala to receive one.</p>
+  </div>
+  <div class="forms-grid">
+    <!-- Donate Form -->
+    <div class="form-card reveal">
+      <div class="form-card-header">
+        <span class="form-icon">💛</span>
+        <h3>Donate a Brush</h3>
+        <p class="form-desc">Fund one brush (₹6,000) and your name lives on our Donor Wall forever.</p>
+      </div>
+      <div class="form-group">
+        <label>Your Full Name</label>
+        <input type="text" id="donorName" placeholder="e.g. Ramesh Patel" />
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="donorPhone" placeholder="+91 98765 43210" />
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="donorEmail" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Donation Amount</label>
+        <div class="amount-row" style="margin-bottom:10px;">
+          <button class="amount-chip active" onclick="selectAmount(this, '6000')">₹6,000</button>
+          <button class="amount-chip" onclick="selectAmount(this, '12000')">₹12,000</button>
+          <button class="amount-chip" onclick="selectAmount(this, '18000')">₹18,000</button>
+        </div>
+        <input type="number" id="donateAmount" value="6000" placeholder="Custom amount" min="6000" step="6000" />
+      </div>
+      <button class="btn-donate" onclick="initiateDonation()">🙏 Proceed to UPI Payment</button>
+      <p style="font-size:12px; color:#888; text-align:center; margin-top:10px;">Secure UPI payment. GPay / PhonePe / Paytm / BHIM accepted.</p>
+    </div>
+
+    <!-- Register Form -->
+    <div class="form-card green-card reveal">
+      <div class="form-card-header">
+        <span class="form-icon">🐄</span>
+        <h3>Register Your Gau Shala</h3>
+        <p class="form-desc">Is your Gau Shala eligible to receive a free brush? Apply below.</p>
+      </div>
+      <div class="form-group">
+        <label>Gau Shala Name</label>
+        <input type="text" id="shalaName" placeholder="e.g. Shree Surabhi Gaushala" />
+      </div>
+      <div class="form-group">
+        <label>Location (City / Village)</label>
+        <input type="text" id="shalaLocation" placeholder="e.g. Ahmedabad, Gujarat" />
+      </div>
+      <div class="form-group">
+        <label>Contact Person Name</label>
+        <input type="text" id="shalaContact" placeholder="Full name of responsible person" />
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="shalaPhone" placeholder="+91 98765 43210" />
+      </div>
+      <div class="form-group">
+        <label>Number of Cows</label>
+        <input type="number" id="shalaCows" placeholder="Approximate number of cows" min="1" />
+      </div>
+      <button class="btn-register" onclick="submitShalaRegistration()">Submit Application</button>
+      <p style="font-size:12px; color:#888; text-align:center; margin-top:10px;">We will contact you within 3–5 working days.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>🌿 Gau Sukh</h3>
+        <p>A simple, durable brush that gives cows permanent relief from itching. No electricity. No maintenance. Years of comfort. Give relief. Earn blessings. One brush at a time.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="footer-contact-item"><span>💬</span><span>WhatsApp: [number to be added]</span></div>
+        <div class="footer-contact-item"><span>📧</span><span>Email: [email to be added]</span></div>
+        <div class="footer-contact-item"><span>📍</span><span>Gujarat, India</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Gau Sukh. Dedicated to the welfare of cows across Gujarat.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---- BACKEND CONFIG ----
+  // Change this to your server address when deploying
+  const BACKEND_URL = window.location.origin;
+
+  // ---- PENDING DONOR STATE ----
+  let pendingDonor = null;
+
+  // ---- LOAD DONORS FROM BACKEND ON PAGE LOAD ----
+  async function loadDonorsFromBackend() {
+    try {
+      const res = await fetch(BACKEND_URL + '/api/donors');
+      if (!res.ok) return;
+      const donors = await res.json();
+      const chips = document.getElementById('donorChips');
+      // Remove previously injected chips to avoid duplicates on reload
+      chips.querySelectorAll('.backend-donor').forEach(el => el.remove());
+      // Add each saved donor to wall
+      donors.forEach(d => {
+        const chip = document.createElement('div');
+        chip.className = 'donor-chip backend-donor';
+        chip.textContent = '🙏 ' + d.name;
+        const placeholder = chips.querySelector('[style*="dashed"]');
+        if (placeholder) chips.insertBefore(chip, placeholder);
+        else chips.appendChild(chip);
+      });
+      console.log('✅ Loaded ' + donors.length + ' donors from backend');
+    } catch (e) {
+      // Backend offline — wall shows only founding donor
+      console.log('ℹ️ Backend not running — open via node server.js to enable live data');
+    }
+  }
+  window.addEventListener('DOMContentLoaded', loadDonorsFromBackend);
+
+  // ---- NAV ----
+  const hamburger = document.getElementById('hamburger');
+  const navlinks = document.getElementById('navlinks');
+  hamburger.addEventListener('click', () => navlinks.classList.toggle('open'));
+  navlinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navlinks.classList.remove('open'));
+  });
+
+  // ---- SMOOTH SCROLL ----
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // ---- AMOUNT CHIPS ----
+  function selectAmount(btn, val) {
+    document.querySelectorAll('.amount-chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('donateAmount').value = val;
+  }
+
+  // ---- REVEAL ON SCROLL ----
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ---- TOAST ----
+  function showToast(msg, duration = 4000) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), duration);
+  }
+
+  // ---- Validation Helpers ----
+  function isValidPhone(phone) {
+    // Strip spaces, dashes, dots, and optional +91 / 0 prefix
+    const digits = phone.replace(/[\s\-\.]/g, '').replace(/^(\+91|91|0)/, '');
+    return /^[6-9]\d{9}$/.test(digits);
+  }
+
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  // ---- UPI FLOW ----
+  function initiateDonation() {
+    const name = document.getElementById('donorName').value.trim();
+    const phone = document.getElementById('donorPhone').value.trim();
+    const email = document.getElementById('donorEmail').value.trim();
+    const amount = document.getElementById('donateAmount').value;
+
+    if (!name) { showToast('⚠️ Please enter your full name.'); return; }
+    if (name.length < 2) { showToast('⚠️ Name must be at least 2 characters.'); return; }
+    if (!phone) { showToast('⚠️ Please enter your phone number.'); return; }
+    if (!isValidPhone(phone)) { showToast('⚠️ Please enter a valid 10-digit Indian mobile number.'); return; }
+    if (email && !isValidEmail(email)) { showToast('⚠️ Please enter a valid email address.'); return; }
+    if (!amount || parseInt(amount) < 6000) { showToast('⚠️ Minimum donation is ₹6,000.'); return; }
+
+    pendingDonor = { name, phone, email, amount, date: new Date().toLocaleDateString('en-IN') };
+
+    document.getElementById('upiAmountDisplay').textContent = '₹' + parseInt(amount).toLocaleString('en-IN');
+    document.getElementById('upiOverlay').classList.add('active');
+  }
+
+  function closeUPI() {
+    document.getElementById('upiOverlay').classList.remove('active');
+  }
+
+  function openUPIApp(app) {
+    const amount = pendingDonor ? pendingDonor.amount : '6000';
+    const upiId = '9978466048@yescred';
+    const payeeName = encodeURIComponent('Vivek Brahmbhatt');
+    const note = encodeURIComponent('Gau Sukh Brush Donation');
+
+    // Build direct deep links — these open the specific app immediately
+    const deepLinks = {
+      gpay:    'tez://upi/pay?pa=' + upiId + '&pn=' + payeeName + '&am=' + amount + '&cu=INR&tn=' + note,
+      phonepe: 'phonepe://pay?pa=' + upiId + '&pn=' + payeeName + '&am=' + amount + '&cu=INR&tn=' + note,
+      paytm:   'paytmmp://pay?pa=' + upiId + '&pn=' + payeeName + '&am=' + amount + '&cu=INR&tn=' + note,
+      bhim:    'upi://pay?pa=' + upiId + '&pn=' + payeeName + '&am=' + amount + '&cu=INR&tn=' + note,
+    };
+
+    const universalUPI = 'upi://pay?pa=' + upiId + '&pn=' + payeeName + '&am=' + amount + '&cu=INR&tn=' + note;
+
+    if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+      // Mobile: direct redirect to app
+      window.location.href = deepLinks[app] || universalUPI;
+    } else {
+      // Desktop: copy UPI ID to clipboard
+      const msg = 'Pay on your phone using UPI ID: ' + upiId + '\nAmount: ₹' + parseInt(amount).toLocaleString('en-IN');
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(upiId).then(() => {
+          showToast('📋 UPI ID copied! Open ' + app.toUpperCase() + ' on your phone → pay to: ' + upiId, 5000);
+        }).catch(() => { alert(msg); });
+      } else {
+        alert(msg);
+      }
+    }
+  }
+
+  async function confirmPayment() {
+    if (!pendingDonor) return;
+    const donor = pendingDonor;
+    pendingDonor = null;
+
+    closeUPI();
+
+    // 1. Save to backend first
+    let savedOk = false;
+    try {
+      const resp = await fetch(BACKEND_URL + '/api/donors', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(donor)
+      });
+      savedOk = resp.ok;
+    } catch(e) {
+      console.log('Backend save failed:', e.message);
+    }
+
+    // 2. Reload full donor list from backend to stay in sync
+    //    (name only appears on wall after backend confirms the record)
+    setTimeout(loadDonorsFromBackend, 800);
+
+    // 3. Show thank you (without adding to wall immediately — wall reflects verified donors only)
+    showToast('🙏 Thank you, ' + donor.name + '! Your payment is being verified. Your name will appear on the Donor Wall after confirmation. Jai Gaumata!', 7000);
+
+    // 5. Clear form
+    ['donorName','donorPhone','donorEmail'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('donateAmount').value = '6000';
+    document.querySelectorAll('.amount-chip').forEach(c => c.classList.remove('active'));
+    document.querySelector('.amount-chip').classList.add('active');
+  }
+
+  function addDonorToWall(name) {
+    const chips = document.getElementById('donorChips');
+    const placeholder = chips.querySelector('[style*="dashed"]');
+    const chip = document.createElement('div');
+    chip.className = 'donor-chip';
+    chip.textContent = '🙏 ' + name;
+    chip.style.animation = 'none';
+    if (placeholder) chips.insertBefore(chip, placeholder);
+    else chips.appendChild(chip);
+    chip.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  // saveDonorToBackend is now inline inside confirmPayment above
+
+  async function submitShalaRegistration() {
+    const data = {
+      shalaName: document.getElementById('shalaName').value.trim(),
+      location: document.getElementById('shalaLocation').value.trim(),
+      contact: document.getElementById('shalaContact').value.trim(),
+      phone: document.getElementById('shalaPhone').value.trim(),
+      cows: document.getElementById('shalaCows').value,
+      date: new Date().toLocaleDateString('en-IN')
+    };
+
+    if (!data.shalaName) { showToast('⚠️ Please enter the Gau Shala name.'); return; }
+    if (!data.location) { showToast('⚠️ Please enter the location.'); return; }
+    if (!data.contact) { showToast('⚠️ Please enter the contact person\'s name.'); return; }
+    if (!data.phone) { showToast('⚠️ Please enter the phone number.'); return; }
+    if (!isValidPhone(data.phone)) { showToast('⚠️ Please enter a valid 10-digit Indian mobile number.'); return; }
+    if (!data.cows || parseInt(data.cows) < 1) { showToast('⚠️ Please enter the number of cows (minimum 1).'); return; }
+    try {
+      await fetch(BACKEND_URL + '/api/registrations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+    } catch (e) {
+      console.log('Backend not connected:', e.message);
+    }
+    showToast('✅ Application submitted! We will contact you within 3–5 working days. 🙏', 5000);
+    ['shalaName','shalaLocation','shalaContact','shalaPhone','shalaCows'].forEach(id => document.getElementById(id).value = '');
+  }
+</script>
+</body>
+</html>
